@@ -503,6 +503,15 @@ section {
   align-items: start;
 }
 .hero .tag { margin-bottom: 18px; }
+.hero-art {
+  margin: 0;
+}
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
 .hero h1 {
   position: relative;
 }
@@ -1115,27 +1124,9 @@ pre.out {
       <p class="note hero-margin-note">Pick the one that still makes your chest tight.</p>
     </div>
 
-    <div class="talk-wrap">
-      <!-- Loose hand-drawn curly brace -->
-      <svg class="talk-brace hand-svg" viewBox="0 0 28 320" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M24 5 C12 9, 13 30, 13 126 C13 145, 9 156, 3 160 C9 164, 13 175, 13 194 C13 290, 12 311, 24 315" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-
-      <div class="talk" aria-label="Sample exchange">
-        <p class="cap">Sample exchange</p>
-        <p><b>You</b>I have 40 essay ideas in my notes app. None are published.</p>
-        <p class="it"><b>Essaynator</b>Pick the one that still makes your chest tight. What is it?</p>
-        <p><b>You</b>Why I stopped posting. Everyone sounds the same.</p>
-        <p class="it"><b>Essaynator</b>"Everyone sounds the same" is a claim. Says who? When did you last read something that didn't?</p>
-      </div>
-
-      <div class="talk-note">
-        <svg class="hand-svg" viewBox="0 0 32 26" fill="none" aria-hidden="true">
-          <path d="M28 22 C16 21, 9 14, 7 4 M7 4 L2 11 M7 4 L14 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="note red">the real stake hides right here</span>
-      </div>
-    </div>
+    <figure class="hero-art">
+      <img src="assets/hero.jpg" width="1600" height="900" alt="An open notebook with ESSAYNATOR written in ink and a list of essay ideas, a fountain pen, and a phone showing a chat with Essaynator, beside a coffee mug on a wooden desk." loading="eager" decoding="async">
+    </figure>
   </div>
 </section>
 
