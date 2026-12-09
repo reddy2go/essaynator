@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Essaynator: essay list to essayist</title>
+<meta name="description" content="You have a list of essays you want to write someday. Essaynator interviews you, pushes back, and drags each one out until it is published. A free writing skill, set up in your own voice.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f3ead8'/%3E%3Cpath d='M32 9 C32 9 15 30 15 41 A17 17 0 0 0 49 41 C49 30 32 9 32 9 Z' fill='%23183a5a'/%3E%3Cellipse cx='25.5' cy='40' rx='3' ry='5.5' fill='%23f3ead8' opacity='.35'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essaynator.reddy2go.com/">
+<meta property="og:site_name" content="Essaynator">
+<meta property="og:title" content="Essaynator: essay list to essayist">
+<meta property="og:description" content="You have a list of essays you want to write someday. Essaynator interviews you, pushes back, and drags each one out until it is published. A free writing skill, set up in your own voice.">
+<meta property="og:image" content="https://essaynator.reddy2go.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open notebook titled Essaynator with a list of essay ideas, a fountain pen, and a phone showing a chat with Essaynator.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@reddy2go">
+<meta name="twitter:title" content="Essaynator: essay list to essayist">
+<meta name="twitter:description" content="You have a list of essays you want to write someday. Essaynator interviews you, pushes back, and drags each one out until it is published. A free writing skill, set up in your own voice.">
+<meta name="twitter:image" content="https://essaynator.reddy2go.com/assets/og.jpg">
 <meta name="claude:search" content="landing page for essaynator, a free writing skill that turns a someday list of essays into published ones by interviewing and pushing back on you. a short form asks about your voice and writes it into your own downloadable SKILL.md. tactile handwritten editorial notebook layout with Newsreader serif, Public Sans, and Caveat margin notes, textured rag paper, paper fold dividers, persistent fixed header, light and dark mode.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -498,13 +514,13 @@ section {
 }
 .hero .wrap {
   display: grid;
-  gap: 56px;
+  gap: 0;
   grid-template-columns: 1fr;
   align-items: start;
 }
 .hero .tag { margin-bottom: 18px; }
 .hero-art {
-  margin: 0;
+  margin: 48px 0 0;
 }
 .hero-art img {
   display: block;
@@ -655,8 +671,25 @@ section {
 
 @media (min-width: 900px) {
   .hero .wrap {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 76px;
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: 64px;
+  }
+  /* Image sits beside the text block: top of the tag line to the bottom of the buttons */
+  .hero-main { grid-column: 1; grid-row: 1; }
+  .hero-foot { grid-column: 1; grid-row: 2; }
+  .hero-art {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: stretch;
+    margin: 0;
+    position: relative;
+  }
+  .hero-art img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 35% 50%;
   }
   .talk-wrap {
     margin-top: 18px;
@@ -1096,7 +1129,7 @@ pre.out {
 
 <section class="hero" id="top">
   <div class="wrap">
-    <div>
+    <div class="hero-main">
       <p class="cap tag">A free writing skill</p>
       <h1>
         essay list to
@@ -1120,7 +1153,9 @@ pre.out {
 
         <!-- Bigger, more obvious spilled fountain-pen ink splash near CTA -->
       </div>
+    </div>
 
+    <div class="hero-foot">
       <p class="meta-line">Free &middot; Single SKILL.md file &middot; 3-minute voice setup &middot; Works in Claude or any chatbot</p>
       <p class="note hero-margin-note">Pick the one that still makes your chest tight.</p>
     </div>
