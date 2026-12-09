@@ -1377,9 +1377,9 @@ pre.out {
         </div>
         <div>
           <h3>Clone it</h3>
-          <p>The generic version lives in a public gist, which is a git repo. You get the method and a blank voice block.</p>
-          <span class="cmd" id="clone-cmd">git clone https://gist.github.com/&lt;gist-id&gt;.git</span>
-          <p class="cap" id="clone-note">The gist goes live soon. Until then, copy or download above.</p>
+          <p>The generic version lives in a public repo. You get the method and a blank voice block.</p>
+          <span class="cmd" id="clone-cmd">git clone https://github.com/reddy2go/essaynator.git</span>
+          <p class="cap" id="clone-note">Clone it, or copy or download the skill above.</p>
         </div>
       </div>
     </div>
@@ -1735,8 +1735,7 @@ when done, offer one next step: draft, tighten, or write the hook-only version f
 
   $("b-copy").addEventListener("click", function(){ copyText(build(), "Copied. Paste it into Claude or save it as SKILL.md."); });
   $("b-clone").addEventListener("click", function(){
-    if (!GIST_ID) { say("The gist isn't live yet. Copy or download the skill above for now."); return; }
-    copyText("git clone https://gist.github.com/" + GIST_ID + ".git", "Clone command copied.");
+    copyText("git clone https://github.com/reddy2go/essaynator.git", "Clone command copied.");
   });
 
   if (GIST_ID) {
