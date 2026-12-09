@@ -26,6 +26,8 @@
 <meta name="twitter:description" content="You have a list of essays you want to write someday. Essaynator interviews you, pushes back, and drags each one out until it is published. A free writing skill, set up in your own voice.">
 <meta name="twitter:image" content="https://essaynator.reddy2go.com/assets/og.jpg">
 <meta name="claude:search" content="landing page for essaynator, a free writing skill that turns a someday list of essays into published ones by interviewing and pushing back on you. a short form asks about your voice and writes it into your own downloadable SKILL.md. tactile handwritten editorial notebook layout with Newsreader serif, Public Sans, and Caveat margin notes, textured rag paper, paper fold dividers, persistent fixed header, light and dark mode.">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;700&family=Caveat&display=swap" rel="stylesheet">
@@ -1737,7 +1739,7 @@ when done, offer one next step: draft, tighten, or write the hook-only version f
   });
   ["sample","banned","aiisms","tics","admire","avoid","reader","where"].forEach(function(id){ $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh); });
 
-  $("b-copy").addEventListener("click", function(){ copyText(build(), "Copied. Paste it into Claude or save it as SKILL.md."); });
+  $("b-copy").addEventListener("click", function(){ if (window.va) window.va("event", {name: "skill_copy"}); copyText(build(), "Copied. Paste it into Claude or save it as SKILL.md."); });
 
 
   refresh();
@@ -1750,6 +1752,7 @@ when done, offer one next step: draft, tighten, or write the hook-only version f
       var btn = $("b-dl");
       btn.hidden = false;
       btn.addEventListener("click", async function(){
+        if (window.va) window.va("event", {name: "skill_download"});
         try {
           await dl.save({filename: "SKILL.md", data: build()});
           say("Saved. Put it in a folder called essaynator.");
