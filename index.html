@@ -951,14 +951,15 @@ pre.out {
   gap: 44px;
   grid-template-columns: 1fr;
   margin-top: 68px;
-  padding-top: 38px;
-  border-top: 1px dashed var(--rule);
+  padding: 36px 40px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
 }
 .use h3 { margin-bottom: 16px; }
 .use ol {
   margin: 0;
   padding-left: 22px;
-  max-width: 60ch;
 }
 .use li + li { margin-top: 12px; }
 .use b { color: var(--primary); font-family: var(--sans); font-size: 17px; }
@@ -975,9 +976,7 @@ pre.out {
   overflow-x: auto;
   white-space: nowrap;
 }
-@media (min-width: 760px) {
-  .use { grid-template-columns: 1fr 1fr; gap: 40px; }
-}
+
 
 /* Influences & Footer */
 .fav {
@@ -1367,7 +1366,7 @@ pre.out {
 
       <div class="use">
         <div>
-          <h3>Use it</h3>
+          <h3>How to use it</h3>
           <ol>
             <li>In Claude, add it as a skill if your plan allows, or paste the whole thing into a chat or project instructions. It works as plain instructions in other AI tools too.</li>
             <li>Put it in a folder named <b>essaynator</b> with the file named <b>SKILL.md</b>.</li>
