@@ -978,33 +978,7 @@ pre.out {
 }
 
 
-/* Influences & Footer */
-.fav {
-  padding: 60px 0 88px;
-  position: relative;
-}
-.fav .wrap {
-  display: grid;
-  gap: 24px;
-  grid-template-columns: 1fr;
-}
-.fav .run {
-  font-family: var(--serif);
-  font-size: var(--s-head);
-  line-height: 1.48;
-  font-weight: 400;
-  max-width: 38em;
-}
-.fav .run span {
-  color: var(--scribble-red);
-  padding: 0 4px;
-}
-@media (min-width: 900px) {
-  .fav .wrap {
-    grid-template-columns: 230px 1fr;
-    gap: 48px;
-  }
-}
+/* Footer: influences and credits, one serif block */
 
 /* Faint coffee cup ring tucked in the bottom-right margin */
 .cup-stain {
@@ -1022,15 +996,31 @@ pre.out {
   padding: 26px 0 60px;
   position: relative;
   z-index: 1;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
 }
 .foot .wrap {
   border-top: 1px solid var(--rule);
   padding-top: 26px;
+}
+.foot .stolen {
+  margin: 0 0 18px;
+  max-width: 46em;
+}
+.foot .stolen-label {
+  color: var(--ink);
+}
+.foot .sep {
+  color: var(--scribble-red);
+  padding: 0 3px;
+}
+.foot-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px 24px;
-  color: var(--muted);
 }
 
 /* Persistent back-to-top arrow, bottom right */
@@ -1380,17 +1370,13 @@ pre.out {
 
 <div class="fold" aria-hidden="true"></div>
 
-<section class="fav" aria-label="Influences">
-  <div class="wrap">
-    <div class="rail cap">Stolen from</div>
-    <p class="run">Montaigne, Orwell, Didion, Baldwin, E.B. White, Zinsser, Dillard <span>/</span> Ogilvy, Hopkins, Sugarman, Halbert, Schwartz <span>/</span> Paul Graham, Housel, Urban, Sivers, Godin, Visakan</p>
-  </div>
-</section>
-
 <footer class="foot">
-  <div class="wrap cap">
-    <span>Built in public by <a href="https://x.com/reddy2go">reddy2go</a>. Free. Copy it, change it, share it.</span>
-    <span>Steal the moves, never the sentences.</span>
+  <div class="wrap">
+    <p class="stolen"><span class="stolen-label">Stolen from:</span> Montaigne, Orwell, Didion, Baldwin, E.B. White, Zinsser, Dillard <span class="sep">/</span> Ogilvy, Hopkins, Sugarman, Halbert, Schwartz <span class="sep">/</span> Paul Graham, Housel, Urban, Sivers, Godin, Visakan</p>
+    <div class="foot-row">
+      <span>Built in public by <a href="https://x.com/reddy2go">reddy2go</a>. Free. Copy it, change it, share it.</span>
+      <span>Steal the moves, never the sentences.</span>
+    </div>
   </div>
 </footer>
 
