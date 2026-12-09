@@ -17,3 +17,7 @@ a free writing skill that turns a someday list of essays into published ones. it
 ## credit
 
 built in public by [reddy2go](https://x.com/reddy2go). free. copy it, change it, share it.
+
+## note
+
+this repo is the source for the method. the skill you use comes from the page: fill in the voice form, then download your own `SKILL.md`. there's no generic copy to clone.

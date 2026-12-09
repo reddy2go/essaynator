@@ -1354,7 +1354,6 @@ pre.out {
       <div class="out-bar">
         <button class="btn" type="button" id="b-copy">Copy skill</button>
         <button class="link" type="button" id="b-dl" hidden>Download SKILL.md</button>
-        <button class="link" type="button" id="b-clone">Copy clone command</button>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
 
@@ -1374,12 +1373,6 @@ pre.out {
             <li>Put it in a folder named <b>essaynator</b> with the file named <b>SKILL.md</b>.</li>
             <li>Say: <b>Use essaynator. I want to write about ___</b></li>
           </ol>
-        </div>
-        <div>
-          <h3>Clone it</h3>
-          <p>The generic version lives in a public repo. You get the method and a blank voice block.</p>
-          <span class="cmd" id="clone-cmd">git clone https://github.com/reddy2go/essaynator.git</span>
-          <p class="cap" id="clone-note">Clone it, or copy or download the skill above.</p>
         </div>
       </div>
     </div>
@@ -1613,7 +1606,6 @@ when done, offer one next step: draft, tighten, or write the hook-only version f
     });
   }
 
-  var GIST_ID = ""; /* paste the gist id here after posting it, e.g. "a1b2c3d4e5" */
   var TPL = document.getElementById("tpl").textContent.replace(/^\n/, "");
   var $ = function(id){ return document.getElementById(id); };
   var AI_TELLS = ["delve","tapestry","unlock","leverage (as a verb)","navigate the landscape","in today's fast-paced world","it's not just X, it's Y"];
@@ -1734,14 +1726,7 @@ when done, offer one next step: draft, tighten, or write the hook-only version f
   ["sample","banned","aiisms","tics","admire","avoid","reader","where"].forEach(function(id){ $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh); });
 
   $("b-copy").addEventListener("click", function(){ copyText(build(), "Copied. Paste it into Claude or save it as SKILL.md."); });
-  $("b-clone").addEventListener("click", function(){
-    copyText("git clone https://github.com/reddy2go/essaynator.git", "Clone command copied.");
-  });
 
-  if (GIST_ID) {
-    $("clone-cmd").textContent = "git clone https://gist.github.com/" + GIST_ID + ".git";
-    $("clone-note").textContent = "This is the generic version. Use the form above for your own voice.";
-  }
 
   refresh();
 
