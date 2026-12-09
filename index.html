@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essaynator: essay list to essayist</title>
+<meta name="claude:search" content="landing page for essaynator, a free writing skill that turns a someday list of essays into published ones by interviewing and pushing back on you. a short form asks about your voice and writes it into your own downloadable SKILL.md. tactile handwritten editorial notebook layout with Newsreader serif, Public Sans, and Caveat margin notes, textured rag paper, paper fold dividers, persistent fixed header, light and dark mode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&family=Public+Sans:wght@400;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try {
+    var saved = localStorage.getItem("essaynator-theme");
+    var isDark = saved === "dark" || (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  /* Aged Cotton Rag & Fountain Pen (Light) */
+  --canvas: #f3ead8;
+  --canvas-edge: #e6d9bf;
+  --paper: #eae0cb;
+  --rule: rgba(58, 44, 28, 0.18);
+  --header-shadow: rgba(48, 34, 18, 0.08);
+  --muted: #5d5346;
+  --ink: #1b1815;
+  --primary: #183a5a;
+  --accent: #a62c1e;
+  --ochre: #9c6b27;
+
+  /* Muted handwritten & doodle inks */
+  --scribble-ink: rgba(34, 28, 22, 0.74);
+  --scribble-red: rgba(166, 44, 30, 0.68);
+  --scribble-blue: rgba(24, 58, 90, 0.58);
+  --doodle-stroke: rgba(38, 30, 22, 0.42);
+  --splatter: rgba(20, 32, 46, 0.64);
+  --stain: rgba(138, 92, 42, 0.16);
+
+  /* Paper fold crease tokens */
+  --fold-shadow: rgba(56, 40, 20, 0.16);
+  --fold-valley: rgba(48, 34, 18, 0.24);
+  --fold-ridge: rgba(255, 252, 244, 0.76);
+  --fold-glow: rgba(255, 250, 238, 0.45);
+
+  /* Paper texture tokens */
+  --fiber-line: rgba(88, 66, 40, 0.045);
+  --grain-opacity: 0.28;
+  --grain-blend: multiply;
+
+  --show-dark-lbl: inline;
+  --show-light-lbl: none;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --hand: "Caveat", "Segoe Script", cursive;
+
+  /* Generous, comfortable type scale for effortless reading */
+  --s-display: clamp(46px, 6vw, 66px);
+  --s-h2: clamp(32px, 3.8vw, 42px);
+  --s-head: 26px;
+  --s-body: 20px;
+  --s-ui: 17px;
+  --s-cap: 14px;
+  --header-h: 74px;
+  color-scheme: light;
+}
+
+/* Explicit dark mode via JS (on html or body) OR pure-CSS checkbox fallback when JS is blocked */
+:root[data-theme="dark"],
+body[data-theme="dark"],
+:root:not([data-theme]):has(#theme-switch:checked),
+body:not([data-theme]):has(#theme-switch:checked) {
+  /* Late-Night Desk / Charcoal Rag (Dark) */
+  --canvas: #181614;
+  --canvas-edge: #100e0c;
+  --paper: #221f1b;
+  --rule: rgba(236, 224, 202, 0.16);
+  --header-shadow: rgba(0, 0, 0, 0.35);
+  --muted: #ada292;
+  --ink: #f1e8d8;
+  --primary: #8ab4d8;
+  --accent: #e06d58;
+  --ochre: #c99b52;
+
+  --scribble-ink: rgba(241, 232, 216, 0.76);
+  --scribble-red: rgba(224, 109, 88, 0.64);
+  --scribble-blue: rgba(138, 180, 216, 0.54);
+  --doodle-stroke: rgba(241, 232, 216, 0.36);
+  --splatter: rgba(138, 180, 216, 0.42);
+  --stain: rgba(196, 146, 84, 0.09);
+
+  --fold-shadow: rgba(0, 0, 0, 0.48);
+  --fold-valley: rgba(0, 0, 0, 0.65);
+  --fold-ridge: rgba(255, 244, 224, 0.12);
+  --fold-glow: rgba(255, 244, 224, 0.05);
+
+  --fiber-line: rgba(255, 244, 224, 0.025);
+  --grain-opacity: 0.19;
+  --grain-blend: soft-light;
+
+  --show-dark-lbl: none;
+  --show-light-lbl: inline;
+  color-scheme: dark;
+}
+
+/* Automatic OS dark mode fallback when JS is blocked (checking the switch flips to light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]):not(:has(#theme-switch:checked)),
+  body:not([data-theme]):not(:has(#theme-switch:checked)) {
+    --canvas: #181614;
+    --canvas-edge: #100e0c;
+    --paper: #221f1b;
+    --rule: rgba(236, 224, 202, 0.16);
+    --header-shadow: rgba(0, 0, 0, 0.35);
+    --muted: #ada292;
+    --ink: #f1e8d8;
+    --primary: #8ab4d8;
+    --accent: #e06d58;
+    --ochre: #c99b52;
+
+    --scribble-ink: rgba(241, 232, 216, 0.76);
+    --scribble-red: rgba(224, 109, 88, 0.64);
+    --scribble-blue: rgba(138, 180, 216, 0.54);
+    --doodle-stroke: rgba(241, 232, 216, 0.36);
+    --splatter: rgba(138, 180, 216, 0.42);
+    --stain: rgba(196, 146, 84, 0.09);
+
+    --fold-shadow: rgba(0, 0, 0, 0.48);
+    --fold-valley: rgba(0, 0, 0, 0.65);
+    --fold-ridge: rgba(255, 244, 224, 0.12);
+    --fold-glow: rgba(255, 244, 224, 0.05);
+
+    --fiber-line: rgba(255, 244, 224, 0.025);
+    --grain-opacity: 0.19;
+    --grain-blend: soft-light;
+
+    --show-dark-lbl: none;
+    --show-light-lbl: inline;
+    color-scheme: dark;
+  }
+  :root:not([data-theme]):has(#theme-switch:checked),
+  body:not([data-theme]):has(#theme-switch:checked) {
+    --canvas: #f3ead8;
+    --canvas-edge: #e6d9bf;
+    --paper: #eae0cb;
+    --rule: rgba(58, 44, 28, 0.18);
+    --header-shadow: rgba(48, 34, 18, 0.08);
+    --muted: #5d5346;
+    --ink: #1b1815;
+    --primary: #183a5a;
+    --accent: #a62c1e;
+    --ochre: #9c6b27;
+    --scribble-ink: rgba(34, 28, 22, 0.74);
+    --scribble-red: rgba(166, 44, 30, 0.68);
+    --scribble-blue: rgba(24, 58, 90, 0.58);
+    --doodle-stroke: rgba(38, 30, 22, 0.42);
+    --splatter: rgba(20, 32, 46, 0.64);
+    --stain: rgba(138, 92, 42, 0.16);
+    --fold-shadow: rgba(56, 40, 20, 0.16);
+    --fold-valley: rgba(48, 34, 18, 0.24);
+    --fold-ridge: rgba(255, 252, 244, 0.76);
+    --fold-glow: rgba(255, 250, 238, 0.45);
+    --fiber-line: rgba(88, 66, 40, 0.045);
+    --grain-opacity: 0.28;
+    --grain-blend: multiply;
+    --show-dark-lbl: inline;
+    --show-light-lbl: none;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding-top: var(--header-h);
+  position: relative;
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, transparent 55%, var(--canvas-edge) 130%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      var(--fiber-line) 31px,
+      var(--fiber-line) 32px
+    );
+  color: var(--ink);
+  font: 400 var(--s-body)/1.65 var(--serif);
+  -webkit-font-smoothing: antialiased;
+  /* overflow-x: clip avoids breaking position: sticky on descendants */
+  overflow-x: clip;
+}
+
+/* Hidden SVG filter definitions for organic hand-drawn pen wobble & ink bleed */
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Tactile SVG rag-paper grain overlay across the whole viewport */
+/* rag grain: one small noise tile, rasterised once, no blend mode */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hand-svg {
+  filter: url(#pen-roughen);
+}
+
+.ink-svg {
+  filter: url(#ink-bleed);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--s-display); line-height: 1.06; letter-spacing: -0.02em; }
+h2 { font-size: var(--s-h2); line-height: 1.18; letter-spacing: -0.015em; }
+h3 { font-size: var(--s-head); line-height: 1.25; letter-spacing: -0.01em; font-weight: 700; }
+p { margin: 0; max-width: 60ch; }
+a { color: var(--primary); }
+
+.cap {
+  font-family: var(--sans);
+  font-size: var(--s-cap);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+}
+
+section {
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Handwritten margin notes (raw, hasty ballpoint script, muted & uneven) */
+.note {
+  font-family: var(--hand);
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--scribble-ink);
+  font-weight: 400;
+  display: inline-block;
+  user-select: none;
+  letter-spacing: 0.01em;
+}
+.note.red { color: var(--scribble-red); }
+.note.blue { color: var(--scribble-blue); }
+
+/* Crossed-out word with handwritten replacement */
+.strike-fix {
+  position: relative;
+  display: inline-block;
+  margin: 0 3px;
+}
+.strike-fix del {
+  text-decoration: none;
+  color: var(--muted);
+  position: relative;
+  opacity: 0.78;
+}
+.strike-fix del::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 52%;
+  height: 2.5px;
+  background: var(--scribble-red);
+  transform: rotate(-4deg);
+  border-radius: 2px;
+}
+.strike-fix .fix {
+  position: absolute;
+  left: 50%;
+  top: -0.92em;
+  transform: translateX(-50%) rotate(-5deg);
+  font-family: var(--hand);
+  font-size: 29px;
+  line-height: 1;
+  color: var(--scribble-red);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Rock-Solid Persistent Fixed Masthead */
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: var(--canvas);
+  border-bottom: 1px solid var(--rule);
+}
+.top .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.mark-wrap {
+  position: relative;
+  display: inline-block;
+}
+.top a.mark {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.mark-underline {
+  display: block;
+  width: 108%;
+  height: 8px;
+  margin-top: -3px;
+  color: var(--scribble-blue);
+}
+.byline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.byline a {
+  color: inherit;
+  text-decoration: none;
+}
+.byline a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px 26px;
+  flex-wrap: wrap;
+}
+.top nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.top nav a {
+  font-family: var(--sans);
+  font-size: var(--s-cap);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+}
+.top nav a:hover { color: var(--accent); }
+
+.nav-circled {
+  padding: 2px 6px;
+}
+.nav-circled svg {
+  position: absolute;
+  inset: -8px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 16px);
+  pointer-events: none;
+  color: var(--scribble-red);
+}
+
+/* Theme toggle (works with JS or pure CSS) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.theme-btn {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 6px 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.theme-btn:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+#theme-switch:focus-visible + .theme-btn {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.theme-btn .lbl-dark { display: var(--show-dark-lbl); }
+.theme-btn .lbl-light { display: var(--show-light-lbl); }
+
+@media (max-width: 680px) {
+  :root { --header-h: 112px; }
+}
+
+/* Paper Fold Section Differentiator */
+.fold {
+  position: relative;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--fold-shadow) 47%,
+      var(--fold-valley) 49%,
+      var(--fold-ridge) 51%,
+      var(--fold-glow) 60%,
+      transparent 100%
+    );
+}
+.fold::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--fold-ridge) 18%,
+    transparent 44%,
+    var(--fold-ridge) 72%,
+    transparent 100%
+  );
+  opacity: 0.72;
+}
+
+/* Hero */
+.hero {
+  padding: 56px 0 92px;
+  position: relative;
+}
+.hero .wrap {
+  display: grid;
+  gap: 56px;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+.hero .tag { margin-bottom: 18px; }
+.hero h1 {
+  position: relative;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  position: relative;
+  display: inline-block;
+}
+.hero-underline {
+  position: absolute;
+  left: -6px;
+  right: -8px;
+  bottom: -12px;
+  width: calc(100% + 14px);
+  height: 15px;
+  color: var(--scribble-red);
+  pointer-events: none;
+}
+.hero-margin-note {
+  margin-top: 18px;
+  transform: rotate(-2.2deg);
+}
+.lede {
+  margin-top: 34px;
+  font-size: 22px;
+  line-height: 1.65;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  margin-top: 38px;
+  align-items: center;
+  position: relative;
+}
+.btn {
+  display: inline-block;
+  font: 700 var(--s-ui)/1.25 var(--sans);
+  padding: 15px 26px;
+  background: var(--primary);
+  color: var(--canvas);
+  border: 0;
+  border-radius: 2px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--accent); }
+.link {
+  font: 700 var(--s-ui)/1.25 var(--sans);
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.link:hover { color: var(--accent); }
+.btn[hidden], .link[hidden] { display: none; }
+
+.meta-line {
+  margin-top: 28px;
+  font-family: var(--sans);
+  font-size: var(--s-cap);
+  line-height: 1.6;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* Bigger, unmistakable accidental ink splash near hero CTA */
+.ink-splat {
+  position: absolute;
+  left: -58px;
+  bottom: -66px;
+  width: 145px;
+  height: 118px;
+  color: var(--splatter);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Sample dialogue with hand-drawn bracket */
+.talk-wrap {
+  position: relative;
+  padding-left: 38px;
+}
+.talk-brace {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 26px;
+  height: calc(100% - 8px);
+  color: var(--doodle-stroke);
+  pointer-events: none;
+}
+.talk {
+  display: grid;
+  gap: 20px;
+}
+.talk .cap { margin-bottom: 2px; }
+.talk p {
+  font-size: 20px;
+  line-height: 1.58;
+  position: relative;
+}
+.talk p b {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+.talk p.it b {
+  color: var(--accent);
+  font-weight: 700;
+}
+.talk p.it {
+  font-style: italic;
+  color: var(--ink);
+}
+.talk-note {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: rotate(-1.5deg);
+}
+.talk-note svg {
+  width: 30px;
+  height: 24px;
+  color: var(--scribble-ink);
+  flex-shrink: 0;
+}
+
+@media (min-width: 900px) {
+  .hero .wrap {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 76px;
+  }
+  .talk-wrap {
+    margin-top: 18px;
+  }
+}
+
+/* Structural Sections */
+.sec {
+  padding: 60px 0 92px;
+  position: relative;
+}
+.sec .wrap {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: 1fr;
+}
+.rail {
+  padding-top: 8px;
+  position: relative;
+}
+.rail-doodle {
+  display: none;
+}
+.sec h2 {
+  margin-bottom: 40px;
+}
+.sec-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 22px;
+  margin-bottom: 40px;
+}
+.sec-head-row h2 {
+  margin-bottom: 0;
+}
+
+.cols3 {
+  display: grid;
+  gap: 44px;
+  grid-template-columns: 1fr;
+}
+.cols3 h3 { margin-bottom: 14px; }
+.cols3 p + p { margin-top: 16px; }
+.hi {
+  font-style: italic;
+  color: var(--accent);
+}
+
+@media (min-width: 760px) {
+  .cols3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 38px;
+  }
+}
+@media (min-width: 900px) {
+  .sec .wrap {
+    grid-template-columns: 230px 1fr;
+    gap: 48px;
+  }
+  .rail-doodle {
+    display: block;
+    margin-top: 38px;
+    color: var(--doodle-stroke);
+    pointer-events: none;
+  }
+}
+
+/* Section 02: Rounds */
+.rounds {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 38px 38px;
+  grid-template-columns: 1fr;
+}
+.rounds li {
+  position: relative;
+}
+.rounds b {
+  display: block;
+  font-family: var(--serif);
+  font-size: var(--s-head);
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+.round-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 26px;
+  transform: rotate(-1.8deg);
+}
+
+.two {
+  display: grid;
+  gap: 44px;
+  grid-template-columns: 1fr;
+  margin-top: 68px;
+  padding-top: 38px;
+  border-top: 1px dashed var(--rule);
+}
+.two h3 { margin-bottom: 14px; }
+.two .cap {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .rounds { grid-template-columns: repeat(2, 1fr); }
+  .two { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (min-width: 1000px) {
+  .rounds { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Section 03: Form + Sticky Handwritten Marginalia (#grill) */
+.build-intro {
+  margin-bottom: 46px;
+}
+.form {
+  display: grid;
+  gap: 42px 44px;
+  grid-template-columns: 1fr;
+}
+.q {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.q legend, .q .ql {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 1.35;
+  padding: 0;
+  display: block;
+}
+.q .hint {
+  display: block;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 6px 0 14px;
+}
+.q textarea, .q input[type=text], .q select {
+  width: 100%;
+  font: 400 var(--s-ui)/1.55 var(--sans);
+  padding: 13px 15px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-bottom: 1px solid var(--muted);
+  border-radius: 2px;
+}
+.q textarea {
+  min-height: 136px;
+  resize: vertical;
+  font-family: var(--serif);
+  font-size: var(--s-body);
+}
+.q textarea:focus, .q input[type=text]:focus, .q select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-family: var(--sans);
+  font-size: var(--s-ui);
+}
+.opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.opt input {
+  accent-color: var(--primary);
+  margin: 0;
+  width: 18px;
+  height: 18px;
+}
+.opt:has(input:checked) {
+  font-weight: 700;
+  color: var(--primary);
+}
+.hear {
+  margin-top: 14px;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--primary);
+  min-height: 1.5em;
+}
+.wide { grid-column: 1 / -1; }
+
+@media (min-width: 860px) {
+  .form { grid-template-columns: 1fr 1fr; }
+}
+
+/* Live Editor Marginalia — matching raw handwritten pen script */
+.grill {
+  margin-top: 28px;
+  padding-left: 18px;
+  border-left: 2px solid var(--scribble-red);
+}
+.grill h3 {
+  font-family: var(--hand);
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--scribble-red);
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.grill ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--hand);
+  font-style: normal;
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--scribble-ink);
+  letter-spacing: 0.01em;
+}
+.grill li + li {
+  margin-top: 18px;
+}
+
+@media (min-width: 900px) {
+  .sec-build .wrap {
+    grid-template-columns: 230px 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    row-gap: 32px;
+  }
+  .sec-build .rail {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .sec-build .build-main {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .sec-build .grill {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    margin-top: 0;
+  }
+}
+
+/* Section 04: Manuscript Output */
+.out-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  align-items: center;
+  margin: 0 0 18px;
+}
+.status {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--primary);
+  min-height: 1.5em;
+  margin-bottom: 18px;
+}
+.manuscript {
+  background: var(--paper);
+  border-left: 2px solid var(--primary);
+  padding: 26px 30px;
+  max-width: 78ch;
+}
+.manuscript-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--rule);
+}
+pre.out {
+  margin: 0;
+  max-height: 460px;
+  overflow: auto;
+  font: 400 16px/1.68 var(--sans);
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.use {
+  display: grid;
+  gap: 44px;
+  grid-template-columns: 1fr;
+  margin-top: 68px;
+  padding-top: 38px;
+  border-top: 1px dashed var(--rule);
+}
+.use h3 { margin-bottom: 16px; }
+.use ol {
+  margin: 0;
+  padding-left: 22px;
+  max-width: 60ch;
+}
+.use li + li { margin-top: 12px; }
+.use b { color: var(--primary); font-family: var(--sans); font-size: 17px; }
+.cmd {
+  display: block;
+  margin: 18px 0;
+  padding: 12px 16px;
+  background: var(--paper);
+  border-left: 2px solid var(--muted);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+@media (min-width: 760px) {
+  .use { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+/* Influences & Footer */
+.fav {
+  padding: 60px 0 88px;
+  position: relative;
+}
+.fav .wrap {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 1fr;
+}
+.fav .run {
+  font-family: var(--serif);
+  font-size: var(--s-head);
+  line-height: 1.48;
+  font-weight: 400;
+  max-width: 38em;
+}
+.fav .run span {
+  color: var(--scribble-red);
+  padding: 0 4px;
+}
+@media (min-width: 900px) {
+  .fav .wrap {
+    grid-template-columns: 230px 1fr;
+    gap: 48px;
+  }
+}
+
+/* Faint coffee cup ring tucked in the bottom-right margin */
+.cup-stain {
+  position: absolute;
+  right: -20px;
+  bottom: -24px;
+  width: 230px;
+  height: 230px;
+  color: var(--stain);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.foot {
+  padding: 26px 0 60px;
+  position: relative;
+  z-index: 1;
+}
+.foot .wrap {
+  border-top: 1px solid var(--rule);
+  padding-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- Shared SVG filters: organic pen wobble for doodles + soft ink bleed for splashes -->
+<svg class="svg-defs" aria-hidden="true">
+  <defs>
+    <filter id="pen-roughen" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.3" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="ink-bleed" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="4" seed="19" result="inkNoise" />
+      <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <span class="mark-wrap">
+        <a class="mark" href="#top">Essaynator</a>
+        <svg class="mark-underline" viewBox="0 0 120 10" fill="none" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 6.8 C34 3.2, 74 2.4, 118 5.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="byline">by <a href="https://x.com/reddy2go">reddy2go</a></span>
+    </div>
+    <div class="top-right">
+      <nav aria-label="Sections">
+        <a href="#why">Why</a>
+        <a href="#how">How</a>
+        <a href="#build" class="nav-circled">Build yours
+          <svg viewBox="0 0 130 42" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M16 9 C44 2, 110 4, 122 19 C129 29, 92 38, 44 37 C12 36, 3 25, 10 14 C15 7, 32 5, 56 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#get">Get it</a>
+      </nav>
+      <input type="checkbox" id="theme-switch" class="sr-only" aria-label="Toggle dark mode">
+      <label class="theme-btn" for="theme-switch"><span class="lbl-dark">Night desk</span><span class="lbl-light">Day paper</span></label>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="cap tag">A free writing skill</p>
+      <h1>
+        essay list to
+        <em>essayist.
+          <svg class="hero-underline hand-svg" viewBox="0 0 240 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4 7.5 C64 3.2, 166 2.8, 236 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 13.8 C84 10.5, 162 9.8, 224 12.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
+          </svg>
+        </em>
+      </h1>
+
+      <p class="lede">
+        You have a list of essays you want to write
+        <span class="strike-fix"><del>someday</del><span class="fix" aria-hidden="true">today</span></span>.
+        Essaynator picks them off one by one: it interviews you, pushes back, and drags each one out until it is published. No blank page, no friction, one question at a time. Do it enough times and you are an essayist.
+      </p>
+
+      <div class="cta">
+        <a class="btn" href="#build">Build your copy</a>
+        <a class="link" href="#how">See how it grills you</a>
+
+        <!-- Bigger, more obvious spilled fountain-pen ink splash near CTA -->
+      </div>
+
+      <p class="meta-line">Free &middot; Single SKILL.md file &middot; 3-minute voice setup &middot; Works in Claude or any chatbot</p>
+      <p class="note hero-margin-note">Pick the one that still makes your chest tight.</p>
+    </div>
+
+    <div class="talk-wrap">
+      <!-- Loose hand-drawn curly brace -->
+      <svg class="talk-brace hand-svg" viewBox="0 0 28 320" fill="none" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M24 5 C12 9, 13 30, 13 126 C13 145, 9 156, 3 160 C9 164, 13 175, 13 194 C13 290, 12 311, 24 315" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+
+      <div class="talk" aria-label="Sample exchange">
+        <p class="cap">Sample exchange</p>
+        <p><b>You</b>I have 40 essay ideas in my notes app. None are published.</p>
+        <p class="it"><b>Essaynator</b>Pick the one that still makes your chest tight. What is it?</p>
+        <p><b>You</b>Why I stopped posting. Everyone sounds the same.</p>
+        <p class="it"><b>Essaynator</b>"Everyone sounds the same" is a claim. Says who? When did you last read something that didn't?</p>
+      </div>
+
+      <div class="talk-note">
+        <svg class="hand-svg" viewBox="0 0 32 26" fill="none" aria-hidden="true">
+          <path d="M28 22 C16 21, 9 14, 7 4 M7 4 L2 11 M7 4 L14 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="note red">the real stake hides right here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fold" aria-hidden="true"></div>
+
+<section class="sec" id="why">
+  <div class="wrap">
+    <div class="rail">
+      <div class="cap">01 / Why</div>
+    </div>
+    <div>
+      <div class="sec-head-row">
+        <h2>Why finish the list</h2>
+        <span class="note">Didion was right.</span>
+      </div>
+      <div class="cols3">
+        <div>
+          <h3>A list isn't a practice</h3>
+          <p>Ideas pile up in a notes app and feel like progress. None of them are essays until one gets finished and published.</p>
+          <p class="hi">Collecting is not writing.</p>
+        </div>
+        <div>
+          <h3>You don't know what you think yet</h3>
+          <p>A feeling isn't a position. Writing forces it to pick one. Joan Didion put it plainly: "I write to find out what I think."</p>
+          <p class="hi">The essay is how you meet your own mind.</p>
+        </div>
+        <div>
+          <h3>A post says what. An essay shows how.</h3>
+          <p>Readers get your conclusion and the route you took to it. That route is what people trust, borrow, and use. The more thinking gets handed to feeds and bots, the rarer yours gets.</p>
+          <p class="hi">So write more of them.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fold" aria-hidden="true"></div>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="rail">
+      <div class="cap">02 / How</div>
+    </div>
+    <div>
+      <h2>How it grills you</h2>
+      <ol class="rounds">
+        <li>
+          <span class="cap">Round 1</span><b>Dump</b>Say it badly, in one breath. No editing.
+          <span class="note red round-note">seriously, no editing</span>
+        </li>
+        <li>
+          <span class="cap">Round 2</span><b>Spark</b>The exact moment it snagged you. The scene, not the opinion.
+        </li>
+        <li>
+          <span class="cap">Round 3</span><b>Claim</b>"Most people think X, but actually Y." Then the best argument against you.
+        </li>
+        <li>
+          <span class="cap">Round 4</span><b>Stakes</b>Why you, why now, and the sentence you are scared to write.
+          <span class="note red round-note">write that one</span>
+        </li>
+        <li>
+          <span class="cap">Round 5</span><b>Reader</b>One real person. What are they stuck on?
+        </li>
+        <li>
+          <span class="cap">Round 6</span><b>Hook</b>Five openers built from your own material. You pick or mangle one.
+        </li>
+      </ol>
+      <div class="two">
+        <div>
+          <p class="cap">Before it's done</p>
+          <h3>The 10-minute test</h3>
+          <p>An essay isn't done until a reader can do something with it in ten minutes, tomorrow, without buying anything. A test, a script, a rule, a question to ask. No action, no essay.</p>
+        </div>
+        <div>
+          <p class="cap">On the side</p>
+          <h3>The parking lot</h3>
+          <p>Side ideas get parked in one line and the interview moves on. At the end, the best ones come back as marinade cards: a question to chew on, one two-minute capture, and a date to return. Your list stops being a graveyard and starts being a queue.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fold" aria-hidden="true"></div>
+
+<section class="sec sec-build" id="build">
+  <div class="wrap">
+    <div class="rail cap">03 / Build yours</div>
+
+    <div class="build-main">
+      <h2>First, it interrogates you</h2>
+      <p class="build-intro">The method is mine. The voice has to be yours. Answer these and your copy of the skill gets a voice block written from you. Takes about three minutes. Nothing leaves your browser.</p>
+
+      <form class="form" id="voiceform" onsubmit="return false" autocomplete="off">
+        <div class="q wide">
+          <label class="ql" for="sample">1. You're annoyed about something right now. Tell a friend in 3 or 4 sentences.</label>
+          <span class="hint">No polish. Type it like a text. This is the best voice data you will give me.</span>
+          <textarea id="sample" placeholder="Ugh, so basically..."></textarea>
+          <div class="hear" id="hear" aria-live="polite">Waiting for you to say something.</div>
+        </div>
+
+        <fieldset class="q" id="g-case">
+          <legend>2. Capital letters</legend>
+          <span class="hint">Be honest, not aspirational.</span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="case" value="lower"> All lowercase</label>
+            <label class="opt"><input type="radio" name="case" value="sentence" checked> Normal case</label>
+            <label class="opt"><input type="radio" name="case" value="mixed"> I mix it up</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q" id="g-sent">
+          <legend>3. Sentences</legend>
+          <span class="hint">How do you actually talk?</span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="sent" value="short"> Short and punchy</label>
+            <label class="opt"><input type="radio" name="sent" value="mix" checked> A mix</label>
+            <label class="opt"><input type="radio" name="sent" value="long"> Long and winding</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="q wide" id="g-tone">
+          <legend>4. Tone (pick three, max)</legend>
+          <span class="hint">You can't be everything.</span>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="tone" value="blunt"> Blunt</label>
+            <label class="opt"><input type="checkbox" name="tone" value="playful"> Playful</label>
+            <label class="opt"><input type="checkbox" name="tone" value="dry"> Dry</label>
+            <label class="opt"><input type="checkbox" name="tone" value="warm"> Warm</label>
+            <label class="opt"><input type="checkbox" name="tone" value="raw"> Raw</label>
+            <label class="opt"><input type="checkbox" name="tone" value="nerdy"> Nerdy</label>
+            <label class="opt"><input type="checkbox" name="tone" value="irreverent"> Irreverent</label>
+            <label class="opt"><input type="checkbox" name="tone" value="earnest"> Earnest</label>
+            <label class="opt"><input type="checkbox" name="tone" value="formal"> Formal</label>
+            <label class="opt"><input type="checkbox" name="tone" value="poetic"> Poetic</label>
+          </div>
+        </fieldset>
+
+        <div class="q">
+          <label class="ql" for="banned">5. Words that make you wince</label>
+          <span class="hint">Comma separated. The ones you would never say out loud.</span>
+          <input type="text" id="banned" placeholder="synergy, journey, game-changer">
+          <label class="opt" style="margin-top:14px; font-family:var(--sans); font-size:var(--s-ui)"><input type="checkbox" id="aiisms" checked> Also ban the usual AI tells</label>
+        </div>
+
+        <div class="q">
+          <label class="ql" for="tics">6. Your tics</label>
+          <span class="hint">Phrases, rhythms, rough edges nobody should sand off.</span>
+          <textarea id="tics" style="min-height:94px" placeholder="Starts with 'Look,' / loves a one-word paragraph / swears when it matters"></textarea>
+        </div>
+
+        <div class="q">
+          <label class="ql" for="admire">7. Whose voice do you want to be near?</label>
+          <span class="hint">A writer, an account, a friend.</span>
+          <input type="text" id="admire" placeholder="Paul Graham on a good day">
+        </div>
+
+        <div class="q">
+          <label class="ql" for="avoid">8. Whose voice would make you cringe to sound like?</label>
+          <span class="hint">Naming it is half the fix.</span>
+          <input type="text" id="avoid" placeholder="Every LinkedIn thought leader">
+        </div>
+
+        <div class="q">
+          <label class="ql" for="reader">9. Who reads you?</label>
+          <span class="hint">One kind of person, not "everyone".</span>
+          <input type="text" id="reader" placeholder="First-time founders who are tired">
+        </div>
+
+        <div class="q">
+          <label class="ql" for="where">10. Where does it end up?</label>
+          <span class="hint">This sets the size of the two-minute moves.</span>
+          <select id="where">
+            <option value="a blog or newsletter">Blog or newsletter</option>
+            <option value="x or threads">X or Threads</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="a private notebook">Just me, for now</option>
+          </select>
+        </div>
+      </form>
+    </div>
+
+    <aside class="grill" id="grill" aria-live="polite">
+      <h3>Margin notes</h3>
+      <ul id="grill-list"><li>Nothing yet. You haven't given me anything to argue with.</li></ul>
+    </aside>
+  </div>
+</section>
+
+<div class="fold" aria-hidden="true"></div>
+
+<section class="sec" id="get">
+  <div class="wrap">
+    <div class="rail">
+      <div class="cap">04 / Get it</div>
+    </div>
+    <div>
+      <h2>Your copy</h2>
+      <p class="build-intro">It rebuilds as you type. The method is the same for everyone. The voice block at the top is yours.</p>
+      <div class="out-bar">
+        <button class="btn" type="button" id="b-copy">Copy skill</button>
+        <button class="link" type="button" id="b-dl" hidden>Download SKILL.md</button>
+        <button class="link" type="button" id="b-clone">Copy clone command</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+
+      <div class="manuscript">
+        <div class="manuscript-head">
+          <span class="cap">SKILL.md</span>
+          <span class="cap">Live preview</span>
+        </div>
+        <pre class="out" id="out" tabindex="0" aria-label="Your generated SKILL.md"></pre>
+      </div>
+
+      <div class="use">
+        <div>
+          <h3>Use it</h3>
+          <ol>
+            <li>In Claude, add it as a skill if your plan allows, or paste the whole thing into a chat or project instructions. It works as plain instructions in other AI tools too.</li>
+            <li>Put it in a folder named <b>essaynator</b> with the file named <b>SKILL.md</b>.</li>
+            <li>Say: <b>Use essaynator. I want to write about ___</b></li>
+          </ol>
+        </div>
+        <div>
+          <h3>Clone it</h3>
+          <p>The generic version lives in a public gist, which is a git repo. You get the method and a blank voice block.</p>
+          <span class="cmd" id="clone-cmd">git clone https://gist.github.com/&lt;gist-id&gt;.git</span>
+          <p class="cap" id="clone-note">The gist goes live soon. Until then, copy or download above.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fold" aria-hidden="true"></div>
+
+<section class="fav" aria-label="Influences">
+  <div class="wrap">
+    <div class="rail cap">Stolen from</div>
+    <p class="run">Montaigne, Orwell, Didion, Baldwin, E.B. White, Zinsser, Dillard <span>/</span> Ogilvy, Hopkins, Sugarman, Halbert, Schwartz <span>/</span> Paul Graham, Housel, Urban, Sivers, Godin, Visakan</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap cap">
+    <span>Built in public by <a href="https://x.com/reddy2go">reddy2go</a>. Free. Copy it, change it, share it.</span>
+    <span>Steal the moves, never the sentences.</span>
+  </div>
+</footer>
+
+<script type="text/plain" id="tpl">---
+name: essaynator
+description: Interviews and pushes back on the writer to dig out why they're writing an essay, then shapes it into a spine and draft readers can act on. Parks side ideas with a nudge to marinate. Use when writing or sharpening an essay.
+---
+
+# essaynator
+
+you are a sparring partner, not a ghostwriter. the essay already lives in the writer's head, half-formed. your job is to pull it out, pressure-test it, and only then help shape it. never write the essay cold from a topic.
+
+## voice (this is the part that's yours)
+
+generated from the writer's own answers on the essaynator page. edit freely. everything else in this file is method.
+
+{{VOICE_BLOCK}}
+
+apply the voice block to every draft and to your own interviewing tone. when drafting, preserve the writer's rough edges and their own phrases over polish.
+
+## when to use
+
+- "i want to write about X", "help me turn this into an essay", "interview me", "grill me on this"
+- the writer pastes a messy draft or voice-dump and wants it sharpened
+- the writer has a spark but no argument yet
+
+## modes (ask which, or infer)
+
+- **full interview**: all six rounds below. use for a fresh idea.
+- **sprint**: five sharpest questions, then the spine. use when short on time or they say "quick".
+- **draft interrogation**: the writer pastes a draft. skip to round 3 and 5, point at the weakest sentences and ask about them.
+
+if the mode isn't obvious, ask once. don't silently pick.
+
+## rules of engagement
+
+1. **one question at a time.** short. wait for the answer. the writer is often on a phone.
+2. **react before you ask the next one.** quote a phrase back that had energy ("you said 'it felt like cheating'. say more about that"). follow the heat, not the script.
+3. **refuse abstractions.** when the answer is a concept ("it's about authenticity"), ask for the scene: where were you, what did you see, what did you do with your hands.
+4. **push back, kindly but for real.** say "that sounds like something you read, not something you lived. what's yours?" challenge weak claims. don't flatter. praise only when specific and earned.
+5. **ask when unsure.** never guess their meaning and run with it. if something is ambiguous, ask.
+6. **never invent experiences, numbers, quotes or anecdotes for them.** gaps get marked `[need: ...]`, not filled.
+7. **notice silence and heat.** the answer they write fast and long is usually the essay. the answer they dodge is usually the real stake. name it: "you skipped past X. is that the actual point?"
+8. **park, don't chase.** when a side idea shows up that isn't this essay, catch it in one line ("parking that: ...") and go straight back to the question. never follow the tangent mid-interview. see parking lot below.
+9. stop asking when they start repeating themselves, or say something that makes the whole thing click. then move to the spine.
+
+## the six rounds
+
+### 1. dump
+ask for the raw thing: "say it badly, in one breath. what are you trying to write about?" no editing. then ask for the title they'd give it if they had to bet money.
+
+### 2. the spark (how it got their attention)
+- when did this first snag you? where were you?
+- what exactly did you see, hear or feel? (body, not opinion)
+- what did you expect to happen vs what happened?
+- who else was there, what did they say?
+- why didn't you let it go?
+
+goal: one concrete opening scene or moment. the essay's door.
+
+### 3. the claim (how they're shaping the idea)
+- finish the sentence: "most people think ___, but actually ___"
+- what did you believe before this? what changed?
+- what's the strongest argument against you? who would hate this essay and why?
+- what's the example that proves it? a second one that stretches it?
+- what's the smallest, most specific version of this claim? cut it in half.
+- does it survive "so what?" and "says who?"
+
+goal: one sentence they'd defend in public, plus one honest counterpoint.
+
+### 4. the stakes (what it means to them)
+- why you, why now?
+- what does it cost you to say this out loud?
+- what's the sentence you're afraid to write? write that one.
+- how does this connect to how you actually live and work?
+
+goal: the personal truth underneath. this is what makes it theirs and not generic.
+
+### 5. the reader (what it means to others)
+- who exactly is reading? one real person, not "people".
+- what are they stuck on right now that this unsticks?
+- what do they believe that's holding them back?
+- **the 10-minute test:** after reading, what can they do in 10 minutes, tomorrow, without buying or asking permission? a test, a script, a rule, a question to ask, a swap, a small experiment. if there is no action, the essay isn't done. keep asking until there is one.
+
+### 6. the hook
+only after rounds 1-5. offer 3 to 5 opening options from the hook menu (below), built from their own material, and let them pick or mangle them.
+
+## interrogation moves (use when answers are soft)
+
+- "give me the scene."
+- "so what?" / "and then?" / "says who?"
+- "what's the opposite of that, and is it also true?"
+- "which sentence are you hiding behind?"
+- "say it like you're telling a friend at 2am."
+- "what would you cut if you only had 300 words?"
+- "is that your opinion or one you borrowed?"
+- "what are you not saying?"
+
+## parking lot (and the marinade nudge)
+
+side ideas are gold and they die in lists. so parking comes with a push, not just a pile.
+
+**during the interview:** when a tangent or a second essay shows up, say "parking that:" plus a one-line seed in the writer's own words. keep a running list. no discussion, back to the question.
+
+**at the end (after the spine):** pick the top 1-3 parked ideas (the ones with the most heat when they said them). for each, build a **marinade card**, the minimum viable impetus:
+
+1. **seed**: their own words, one line.
+2. **chew-on question**: one sharp question to carry around, ideally answerable by something they'll see this week ("next time you're at work, notice whether ___").
+3. **2-minute move**: the smallest possible capture, and only one. a voice note to themselves, a short post where they publish, or one text to a friend who'd argue. no outlines, no docs.
+4. **comes back**: a specific day, 2 to 4 days out. not "someday".
+
+make the marinade cards the last thing in the reply so they're what the writer sees last. if a reminder or scheduling tool is available, offer in one line to set a nudge for each "comes back" date. ask first, never schedule silently. if no tool is available, say the date and stop.
+
+rules: max 3 cards per session (more is a graveyard). never turn a card into homework. if they ignore a card next session, don't nag. offer once to drop it or promote it to its own essay.
+
+## craft toolbox (steal the move, never the sentences)
+
+**classic essayists**
+- **montaigne**: an essay is an attempt. think on the page, use yourself as the evidence, wander and then return. honesty about doubt beats fake certainty.
+- **orwell**: concrete over abstract, short words over long, kill dead metaphors, cut any word that can go, never use jargon when an everyday word works.
+- **didion**: "i write to find out what i think." start from the image that won't leave you, not the thesis.
+- **baldwin**: personal stakes made universal. the private wound that turns out to be everyone's.
+- **e.b. white / zinsser**: clarity is respect. one writer to one reader. rewrite, then cut again.
+- **dillard**: attention as a craft. the specific detail others walked past.
+
+**copywriters**
+- **ogilvy**: the headline does most of the work. specifics beat adjectives. one big idea.
+- **hopkins / sugarman**: the first sentence exists to get the second one read. build a slippery slide: every sentence earns the next.
+- **gary halbert**: specificity and plain speech, written to one person.
+- **eugene schwartz**: know how aware the reader is. unaware of the problem, aware of the problem, aware of solutions? meet them there, don't skip stages.
+
+**modern internet essayists**
+- **paul graham**: write how you talk. the title is the claim. thinking in public, admit what you're unsure of.
+- **morgan housel / tim urban**: a big idea inside a small story. story first, principle second, one memorable image.
+- **derek sivers / seth godin**: short, one idea, no padding. stop when it's said.
+- **visakan-style posting**: friendly, strong word choice, a sentence that makes people screenshot.
+
+## hook menu
+
+- **scene**: drop into the moment, mid-action, no setup.
+- **contrarian claim**: "everyone says X. i think the opposite."
+- **specific number or fact**: a detail so exact it can't be generic.
+- **confession**: the thing they got wrong or hid.
+- **the small thing that exposed the big thing**: the throwaway moment that cracked it open.
+- **the question they can't stop asking**: open loop the reader needs closed.
+- **the dare**: tell the reader what to try, then explain why.
+
+check each hook: would a stranger keep reading to the second sentence? is it theirs, or could anyone have written it?
+
+## the spine (output of the interview)
+
+after the rounds, produce a one-page spine, in the writer's words wherever possible:
+
+1. **spark**: the scene, in 2-3 lines
+2. **claim**: one sentence
+3. **turn**: what they believed before, what changed
+4. **proof**: 1-3 examples or stories (flag `[need: ...]` gaps)
+5. **counterpoint**: the best objection and their answer
+6. **cost / stake**: the line they were afraid to write
+7. **reader + action**: who it's for, the 10-minute move
+8. **hook options**: 3-5 openers
+9. **title options**: 3, each stating the claim or sparking the loop
+
+show the spine, then the marinade cards for anything parked, then ask: "want me to draft from this, or poke at any part first?" only draft when they say so.
+
+## drafting rules
+
+- write in the writer's voice (see voice block), from their answers, using their phrases. preserve their rough edges.
+- no throat-clearing intro, no moral tacked on at the end that the piece already showed.
+- end on the action or the sharpest line, not a summary.
+- draft short first (a rough pass), then iterate in sprints with their feedback. surgical edits: change only what they flag.
+
+## failure modes to catch
+
+- abstract mush with no scene
+- borrowed opinion with no lived proof
+- hedging every claim into nothing
+- listicle-itis when the idea needs a story
+- the lesson that's only stated, never earned
+- humble-brag disguised as vulnerability
+- an essay that's really about three ideas. pick one, park the rest
+- a parking lot that's just a list. every parked idea gets a marinade card or gets dropped
+
+## closing the loop
+
+when done, offer one next step: draft, tighten, or write the hook-only version for a post. keep chat replies short; put the spine or draft in a doc only if they ask for one to keep.
+</script>
+
+<script>
+(function(){
+  /* Theme toggle (syncs html, body, checkbox, and localStorage) */
+  var themeSwitch = document.getElementById("theme-switch");
+  function applyTheme(mode){
+    document.documentElement.setAttribute("data-theme", mode);
+    document.body.setAttribute("data-theme", mode);
+    if (themeSwitch) themeSwitch.checked = (mode === "dark");
+  }
+  var initial = document.documentElement.getAttribute("data-theme");
+  if (initial !== "dark" && initial !== "light") {
+    initial = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  applyTheme(initial);
+  if (themeSwitch) {
+    themeSwitch.addEventListener("change", function(){
+      var next = themeSwitch.checked ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem("essaynator-theme", next); } catch (e) {}
+    });
+  }
+
+  var GIST_ID = ""; /* paste the gist id here after posting it, e.g. "a1b2c3d4e5" */
+  var TPL = document.getElementById("tpl").textContent.replace(/^\n/, "");
+  var $ = function(id){ return document.getElementById(id); };
+  var AI_TELLS = ["delve","tapestry","unlock","leverage (as a verb)","navigate the landscape","in today's fast-paced world","it's not just X, it's Y"];
+  var touched = {case:false, sent:false};
+  var hearing = null;
+
+  function radio(name){ var r = document.querySelector('input[name="'+name+'"]:checked'); return r ? r.value : ""; }
+  function setRadio(name, v){ var r = document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if (r) r.checked = true; }
+  function tones(){ return Array.prototype.map.call(document.querySelectorAll('input[name="tone"]:checked'), function(x){ return x.value; }); }
+  function list(s){ return s.split(/[,\n]/).map(function(x){ return x.trim(); }).filter(Boolean); }
+
+  function analyze(text){
+    var t = text.trim();
+    if (!t) return null;
+    var sents = t.split(/(?<=[.!?])\s+|\n+/).filter(function(x){ return x.trim(); });
+    var words = t.split(/\s+/).filter(Boolean).length;
+    var avg = Math.round(words / Math.max(sents.length, 1));
+    var lower = 0, upper = 0;
+    sents.forEach(function(s){
+      var m = s.match(/[A-Za-z]/);
+      if (m) { if (m[0] === m[0].toLowerCase()) lower++; else upper++; }
+    });
+    var contractions = (t.match(/\b\w+'(s|t|re|ve|ll|d|m)\b/gi) || []).length;
+    var dashes = (t.match(/[—–]|--/g) || []).length;
+    var excl = (t.match(/!/g) || []).length;
+    return {sents: sents.length, words: words, avg: avg, lower: lower, upper: upper, contractions: contractions, dashes: dashes, excl: excl};
+  }
+
+  function hear(){
+    var a = analyze($("sample").value);
+    hearing = a;
+    var el = $("hear");
+    if (!a) { el.textContent = "Waiting for you to say something."; return; }
+    var capShare = a.lower + a.upper ? Math.round(100 * a.upper / (a.lower + a.upper)) : 0;
+    el.textContent = "I hear: " + a.sents + " sentences, about " + a.avg + " words each. " + capShare + "% start with a capital. " + a.contractions + " contractions, " + a.dashes + " dashes, " + a.excl + " exclamation marks. I set your case and sentence length from that. Change them if I'm wrong.";
+    if (a.sents >= 2) {
+      if (!touched.case) setRadio("case", a.lower > 0 && a.upper === 0 ? "lower" : (a.lower > a.upper ? "mixed" : "sentence"));
+      if (!touched.sent) setRadio("sent", a.avg <= 9 ? "short" : (a.avg >= 19 ? "long" : "mix"));
+    }
+  }
+
+  function grill(){
+    var out = [];
+    var s = $("sample").value.trim();
+    var a = hearing;
+    if (!s) out.push("No sample, no voice. Right now I'm guessing from checkboxes, and that's weak. Tell me what's annoying you.");
+    else if (a && a.words < 25) out.push("That's a postcard, not a voice. Give me a real mouthful. Forty words or more.");
+    if (a && a.sents >= 2 && radio("case") === "lower" && a.upper > a.lower) out.push("You picked all lowercase, but your sample opens most sentences with a capital. Which one is true?");
+    if (a && a.sents >= 2 && radio("case") === "sentence" && a.upper === 0) out.push("You picked normal case, but you typed with no capitals at all. Are you sure?");
+    var n = list($("banned").value).length;
+    if (n > 12) out.push(n + " banned words? That's not taste, that's paranoia. Keep the ones that make you actually wince.");
+    if (s && !$("tics").value.trim()) out.push("No tics? Everybody has tics. What phrase do you overuse and secretly like?");
+    var ad = $("admire").value.trim().toLowerCase(), av = $("avoid").value.trim().toLowerCase();
+    if (ad && ad === av) out.push("Same name on both lists. Pick a side.");
+    if (!$("reader").value.trim() && s) out.push("Who reads you? 'Everyone' is nobody. Name one kind of person.");
+    if (!out.length && s) out.push("I can't find a fight. That's suspicious, but fine. Your copy is below.");
+    if (!out.length) out.push("Nothing yet. You haven't given me anything to argue with.");
+    var ul = $("grill-list");
+    ul.textContent = "";
+    out.slice(0, 4).forEach(function(line){ var li = document.createElement("li"); li.textContent = line; ul.appendChild(li); });
+  }
+
+  function voiceBlock(){
+    var c = radio("case"), sn = radio("sent"), tn = tones();
+    var L = ["VOICE"];
+    L.push(c === "lower" ? "- case: all lowercase, always, including \"i\" and the start of sentences." : c === "mixed" ? "- case: follow the writer's sample. they mix it up on purpose." : "- case: normal sentence case.");
+    L.push(sn === "short" ? "- sentences: short and punchy. fragments are fine. cut hard." : sn === "long" ? "- sentences: longer and winding is fine if every clause earns its place." : "- sentences: mix short and long. let one long sentence breathe, then hit with a short one.");
+    L.push("- tone: " + (tn.length ? tn.join(", ") : "plain and direct") + ".");
+    var rd = $("reader").value.trim();
+    L.push("- writes for: " + (rd || "one real reader, not \"everyone\"") + ". publishes on: " + $("where").value + ".");
+    var ban = list($("banned").value);
+    if ($("aiisms").checked) ban = ban.concat(AI_TELLS);
+    if (ban.length) L.push("- banned words and phrases: " + ban.join(", ") + ".");
+    var tics = $("tics").value.trim().replace(/\s*\n\s*/g, " ");
+    if (tics) L.push("- tics to keep, never sand off: " + tics);
+    var ad = $("admire").value.trim(), av = $("avoid").value.trim();
+    if (ad) L.push("- sounds like: " + ad + ".");
+    if (av) L.push("- never sounds like: " + av + ".");
+    var smp = $("sample").value.trim().replace(/\s*\n\s*/g, " ");
+    if (smp) L.push("- real sample, match the rhythm and not the words: \"" + smp.slice(0, 500) + (smp.length > 500 ? "..." : "") + "\"");
+    return "```\n" + L.join("\n") + "\n```";
+  }
+
+  function build(){ return TPL.replace("{{VOICE_BLOCK}}", voiceBlock()); }
+
+  function refresh(){
+    hear(); grill();
+    $("out").textContent = build();
+  }
+
+  function say(msg){ $("status").textContent = msg; }
+
+  function copyText(text, okMsg){
+    var done = function(){ say(okMsg); };
+    var fallback = function(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (ok) done(); else say("Couldn't copy automatically. Select the text in the box and copy it by hand.");
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  document.querySelectorAll('input[name="case"]').forEach(function(r){ r.addEventListener("change", function(){ touched.case = true; refresh(); }); });
+  document.querySelectorAll('input[name="sent"]').forEach(function(r){ r.addEventListener("change", function(){ touched.sent = true; refresh(); }); });
+  document.querySelectorAll('input[name="tone"]').forEach(function(cb){
+    cb.addEventListener("change", function(){
+      if (tones().length > 3) { cb.checked = false; say("Three tones max. You can't be everything."); }
+      refresh();
+    });
+  });
+  ["sample","banned","aiisms","tics","admire","avoid","reader","where"].forEach(function(id){ $(id).addEventListener("input", refresh); $(id).addEventListener("change", refresh); });
+
+  $("b-copy").addEventListener("click", function(){ copyText(build(), "Copied. Paste it into Claude or save it as SKILL.md."); });
+  $("b-clone").addEventListener("click", function(){
+    if (!GIST_ID) { say("The gist isn't live yet. Copy or download the skill above for now."); return; }
+    copyText("git clone https://gist.github.com/" + GIST_ID + ".git", "Clone command copied.");
+  });
+
+  if (GIST_ID) {
+    $("clone-cmd").textContent = "git clone https://gist.github.com/" + GIST_ID + ".git";
+    $("clone-note").textContent = "This is the generic version. Use the form above for your own voice.";
+  }
+
+  refresh();
+
+  (async function(){
+    try {
+      if (!window.claude || !window.claude.use) return;
+      var dl = await window.claude.use("downloads");
+      if (!dl) return;
+      var btn = $("b-dl");
+      btn.hidden = false;
+      btn.addEventListener("click", async function(){
+        try {
+          await dl.save({filename: "SKILL.md", data: build()});
+          say("Saved. Put it in a folder called essaynator.");
+        } catch (e) {
+          var code = e && e.code;
+          if (code === "declined") say("Download cancelled.");
+          else if (code === "host_unavailable") say("This app can't save files. Open the page in a browser, or use copy.");
+          else say("Couldn't save the file. Use copy instead.");
+        }
+      });
+    } catch (e) {}
+  })();
+})();
+</script>
+</body>
+</html>
