@@ -1,0 +1,24 @@
+# Essaynator
+
+> Essaynator turns a "someday" list of essay ideas into published essays. It is a free writing skill: one SKILL.md file that you load into Claude or any AI chatbot. It interviews you, pushes back on vague claims, and ends with a one-page spine of the essay. Made by reddy2go. MIT licensed.
+
+## What it does
+
+- Interviews you in six rounds: dump, spark, claim, stakes, reader, hook.
+- Asks one question at a time and challenges loose claims ("says who?").
+- Keeps a parking lot for side ideas, so they don't derail the essay you're working on.
+- Ends with a one-page spine: spark, claim, turn, proof, counterpoint, stake, reader and action, hook options and title options. It only drafts when you ask.
+- Writes in your voice: a short form on the page asks how you write and builds that into your copy of the skill.
+
+## How to get it
+
+1. Go to https://essaynator.reddy2go.com/ and fill in the voice form under "Build yours".
+2. Download your SKILL.md. The page is the only place to get a copy with your voice in it.
+3. Put the file in a folder named "essaynator" and add it to Claude as a skill, or paste it into any chatbot.
+4. Say: "use essaynator. I want to write about ___".
+
+## Links
+
+- Site: https://essaynator.reddy2go.com/
+- Source (MIT): https://github.com/reddy2go/essaynator
+- Author: https://x.com/reddy2go
